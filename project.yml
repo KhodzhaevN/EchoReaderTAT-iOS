@@ -8,9 +8,13 @@ options:
   createIntermediateGroups: true
 
 packages:
+  # microsoft/onnxruntime-swift-package-manager закрыт Microsoft 17.11.2026 на время проверки безопасности.
+  # Берём копию sackheads: оригинальный коммит Microsoft b7fb7f7 (ONNX Runtime 1.24.2, февраль 2026),
+  # изменены только адреса скачивания. Контрольная сумма бинарника — Microsoft (f7100a99…0b54),
+  # Xcode сверяет её при каждой сборке. Коммит закреплён, чтобы копию нельзя было подменить.
   onnxruntime:
-    url: https://github.com/microsoft/onnxruntime-swift-package-manager
-    from: "1.20.0"
+    url: https://github.com/sackheads/onnxruntime-swift-package-manager
+    revision: def1e49e06770d4bd70a85160f98b78abf9f1b6d
   ZIPFoundation:
     url: https://github.com/weichsel/ZIPFoundation
     from: "0.9.19"

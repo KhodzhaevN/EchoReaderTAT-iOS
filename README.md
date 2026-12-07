@@ -53,7 +53,14 @@ project.yml — описание проекта для XcodeGen
 
 Озвучка — перенос официального конвейера Supertonic (пакет `supertonic`, MIT):
 длительность → кодировщик текста → шаги расшумления → вокодер. Модели запускает
-[ONNX Runtime](https://github.com/microsoft/onnxruntime-swift-package-manager) на процессоре iPhone.
+ONNX Runtime 1.24.2 на процессоре iPhone.
+
+> Официальный пакет `microsoft/onnxruntime-swift-package-manager` Microsoft закрыла 17.11.2026
+> на время проверки безопасности. Пока он недоступен, проект берёт копию
+> [sackheads/onnxruntime-swift-package-manager](https://github.com/sackheads/onnxruntime-swift-package-manager):
+> это оригинальный коммит Microsoft `b7fb7f7` (февраль 2026) с изменёнными адресами скачивания,
+> контрольная сумма бинарника — та же, что в манифесте Microsoft, и Xcode проверяет её при сборке.
+> Когда оригинал вернётся, достаточно поменять адрес в `project.yml`.
 
 Сборка идёт в GitHub Actions на Mac (`.github/workflows/ios.yml`): тесты ядра → XcodeGen →
 `xcodebuild` без подписи → `EchoReaderTAT.ipa` в релизе. Свой Mac не нужен.
