@@ -1,10 +1,10 @@
 name: iOS build
 
-# Каждая отправка в main: тесты ядра → сборка приложения на Mac от GitHub → неподписанный
+# Каждая отправка в main/master: тесты ядра → сборка приложения на Mac от GitHub → неподписанный
 # EchoReaderTAT.ipa в релизе. Подписывает и ставит его на iPhone Sideloadly (бесплатный Apple ID).
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   pull_request:
   workflow_dispatch:
 
@@ -13,7 +13,8 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-15
+    # macos-15 (ARM) часто стоит в очереди из-за нехватки машин — берём Intel-Mac, Xcode тот же
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
 
@@ -64,7 +65,7 @@ jobs:
           path: EchoReaderTAT.ipa
 
       - name: Релиз
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
