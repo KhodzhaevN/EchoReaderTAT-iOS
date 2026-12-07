@@ -1,0 +1,66 @@
+# Описание проекта для XcodeGen: из него на сборочном Mac создаётся EchoReaderTAT.xcodeproj.
+# Сам .xcodeproj в репозитории не хранится — так его не нужно править руками.
+name: EchoReaderTAT
+options:
+  bundleIdPrefix: com.khodzhaevn
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+
+packages:
+  onnxruntime:
+    url: https://github.com/microsoft/onnxruntime-swift-package-manager
+    from: "1.20.0"
+  ZIPFoundation:
+    url: https://github.com/weichsel/ZIPFoundation
+    from: "0.9.19"
+
+targets:
+  EchoReaderTAT:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+    dependencies:
+      - package: onnxruntime
+        product: onnxruntime
+      - package: ZIPFoundation
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.khodzhaevn.echoreadertat
+        PRODUCT_NAME: EchoReaderTAT
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        SWIFT_STRICT_CONCURRENCY: minimal
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_BITCODE: NO
+        CODE_SIGN_STYLE: Manual
+        DEVELOPMENT_TEAM: ""
+    info:
+      path: Support/Info.plist
+      properties:
+        CFBundleDisplayName: EchoReaderTAT
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIBackgroundModes: [audio]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        ITSAppUsesNonExemptEncryption: false
+        # книги открываются из «Файлов» через «Поделиться» / «Открыть в»
+        LSSupportsOpeningDocumentsInPlace: true
+        UIFileSharingEnabled: true
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Книга
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [public.plain-text, org.idpf.epub-container, com.adobe.pdf, com.khodzhaevn.fb2]
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: com.khodzhaevn.fb2
+            UTTypeDescription: FictionBook
+            UTTypeConformsTo: [public.xml, public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [fb2]

@@ -1,0 +1,9 @@
+# создаётся из project.yml
+*.xcodeproj/
+Support/Info.plist
+build/
+Payload/
+*.ipa
+DerivedData/
+.DS_Store
+.idea/
