@@ -1,75 +1,99 @@
-# EchoReaderTAT для iPhone
+<img src="docs/img/banner.jpg" width="100%" alt="EchoReaderTAT iOS — родное приложение на Swift: нейросетевой голос читает книгу прямо на iPhone">
 
-<img src="App/Assets.xcassets/AppIcon.appiconset/icon.png" width="96" align="right" alt="">
+<div align="center">
 
-Читалка для изучения английского: книга звучит нейросетевым голосом прямо на iPhone,
-а любое слово переводится одним нажатием и попадает в словарик.
+[![Скачать IPA](https://img.shields.io/badge/Скачать_IPA-17A89B?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/KhodzhaevN/EchoReaderTAT-iOS/releases/latest)
 
-Версия для iPhone программы [EchoReaderTAT для Android](https://github.com/KhodzhaevN/EchoReaderTAT).
+![iOS 18+](https://img.shields.io/badge/iOS-18+-2F3191?style=flat-square&logo=apple&logoColor=white)
+![Swift](https://img.shields.io/badge/Swift-SwiftUI-2F3191?style=flat-square&logo=swift&logoColor=white)
+![ONNX Runtime](https://img.shields.io/badge/ONNX_Runtime-1.24.2-2F3191?style=flat-square&logo=onnx&logoColor=white)
+[![MIT](https://img.shields.io/badge/лицензия-MIT-2F3191?style=flat-square)](LICENSE)
+
+**[Возможности](#возможности)** · **[Установка](#установка)** · **[Как устроено](#как-устроено)** · **[Лицензии](#лицензии)**
+
+</div>
+
+Читалка для изучения английского: книга звучит нейросетевым голосом прямо на iPhone, а любое слово переводится одним нажатием
+и попадает в словарик.
+
+> [!TIP]
+> **Нужна читалка на каждый день?** Возьмите веб-версию **[EchoReader](https://github.com/KhodzhaevN/EchoReaderTAT-Web)**: она ставится
+> с сайта и не требует переустановки. Это приложение пригодится, если важно слушать с выключенным экраном.
 
 ## Возможности
 
 | | |
-|---|---|
-| **Чтение вслух** | Голос Supertonic 3 работает на самом iPhone, без интернета. 10 голосов, скорость 0,7–1,6× |
-| **Подсветка** | Звучащее предложение подсвечивается, страница прокручивается за голосом |
-| **Перевод слова** | Нажмите на слово: перевод, произношение (обычное и медленное), «В словарик» |
-| **Перевод предложения и абзаца** | В карточке слова; долгое нажатие на абзац → «Перевести абзац» |
-| **Повтор фразы** | Кнопка повтора: повтор → медленный повтор (×0,75) → выкл |
-| **Словарик** | Слова и фразы с примером, где встретились; поиск; выгрузка в таблицу TSV и загрузка из неё |
-| **Книги** | TXT (UTF-8 и Windows-1251), EPUB, FB2, PDF; закладка — где остановились |
-| **Фоновое чтение** | Читает с выключенным экраном; управление с экрана блокировки и наушников |
+|:--|:--|
+| 🔊 **Чтение вслух** | голос Supertonic 3 работает на самом iPhone, без интернета: 10 голосов, скорость 0,7–1,6× |
+| 🌙 **Фоновое чтение** | звучит с выключенным экраном, управляется с экрана блокировки и наушников |
+| ✨ **Подсветка** | звучащее предложение подсвечено, страница идёт за голосом |
+| 👆 **Перевод** | слово — нажатием, предложение — в карточке слова, абзац — долгим нажатием |
+| 🔁 **Повтор фразы** | повтор → медленно (×0,75) → выключить |
+| 📒 **Словарик** | слова и фразы с примером, поиск, выгрузка в TSV и загрузка обратно |
+| 📚 **Книги** | EPUB, FB2, PDF, TXT (UTF-8 и Windows-1251), закладка на месте остановки |
 
-Перевод делает встроенный переводчик iPhone (iOS 18): после того как языки скачаны,
-он работает без интернета.
+Переводит встроенный переводчик iPhone (iOS 18). Когда языки скачаны, интернет не нужен.
 
-Таблица словарика совместима с [ContexTAT](https://github.com/KhodzhaevN/contextat) и Android-версией:
-слова можно переносить между всеми тремя программами.
+## Установка
 
-## Установка (без Mac и без платного аккаунта)
+Mac и платный аккаунт разработчика не нужны. Понадобятся iPhone с iOS 18 или новее, компьютер с Windows, кабель и бесплатный Apple ID.
 
-Нужны: iPhone с iOS 18 или новее, компьютер с Windows, кабель и бесплатный Apple ID.
-
-1. Скачайте `EchoReaderTAT.ipa` из последнего **[релиза](../../releases/latest)**.
-2. Установите на компьютер [Sideloadly](https://sideloadly.io) и iTunes (нужен для связи с iPhone).
-3. Подключите iPhone кабелем, откройте Sideloadly, перетащите туда `EchoReaderTAT.ipa`,
-   введите свой Apple ID и нажмите **Start**.
+1. Скачайте `EchoReaderTAT.ipa` из [последнего релиза](https://github.com/KhodzhaevN/EchoReaderTAT-iOS/releases/latest).
+2. Установите на компьютер [Sideloadly](https://sideloadly.io) и iTunes.
+3. Подключите iPhone, перетащите `EchoReaderTAT.ipa` в Sideloadly, введите Apple ID и нажмите **Start**.
 4. На iPhone: **Настройки → Основные → VPN и управление устройством** → ваш Apple ID → **Доверять**.
-5. В iOS 16 и новее включите **Настройки → Конфиденциальность и безопасность → Режим разработчика**
-   (телефон перезагрузится).
-6. Откройте EchoReaderTAT → «Скачать голос» (один раз, лучше по Wi-Fi).
+5. Включите **Настройки → Конфиденциальность и безопасность → Режим разработчика**. Телефон перезагрузится.
+6. Откройте приложение и нажмите «Скачать голос» — один раз, лучше по Wi-Fi.
 
-С бесплатным Apple ID приложение работает **7 дней** — потом снова нажмите Start в Sideloadly
-(книги и словарик сохранятся). С платным аккаунтом разработчика Apple — год.
+> [!WARNING]
+> С бесплатным Apple ID приложение работает **7 дней**. Потом снова нажмите Start в Sideloadly: книги и словарик сохранятся.
+> С платным аккаунтом разработчика срок — год.
 
 ## Как устроено
 
+```mermaid
+flowchart LR
+    B[Книга] --> P[Разбор и подготовка<br>текста]
+    P --> D[Длительность]
+    D --> E[Кодировщик<br>текста]
+    E --> N[Шаги<br>расшумления]
+    N --> V[Вокодер]
+    V --> A((Звук))
 ```
-App/Core   — ядро на чистом Swift: подготовка текста, конвейер Supertonic, разбор книг, словарик
-App/iOS    — то, что работает только на iPhone: ONNX Runtime, звук, перевод, экраны SwiftUI
-Tests      — тесты ядра; запускаются обычным swiftc, без Xcode и без iPhone
-project.yml — описание проекта для XcodeGen
-```
 
-Озвучка — перенос официального конвейера Supertonic (пакет `supertonic`, MIT):
-длительность → кодировщик текста → шаги расшумления → вокодер. Модели запускает
-ONNX Runtime 1.24.2 на процессоре iPhone.
+Озвучка — перенос официального конвейера Supertonic на Swift. Модели запускает ONNX Runtime на процессоре iPhone.
 
-> Официальный пакет `microsoft/onnxruntime-swift-package-manager` Microsoft закрыла 17.11.2026
-> на время проверки безопасности. Пока он недоступен, проект берёт копию
-> [sackheads/onnxruntime-swift-package-manager](https://github.com/sackheads/onnxruntime-swift-package-manager):
-> это оригинальный коммит Microsoft `b7fb7f7` (февраль 2026) с изменёнными адресами скачивания,
-> контрольная сумма бинарника — та же, что в манифесте Microsoft, и Xcode проверяет её при сборке.
-> Когда оригинал вернётся, достаточно поменять адрес в `project.yml`.
+| Папка | Что внутри |
+|:--|:--|
+| `App/Core` | ядро на чистом Swift: подготовка текста, Supertonic, разбор книг, словарик |
+| `App/iOS` | то, что работает только на iPhone: ONNX Runtime, звук, перевод, экраны SwiftUI |
+| `Tests` | тесты ядра, запускаются без Xcode и без iPhone: `bash Tests/run.sh` |
+| `project.yml` | описание проекта для XcodeGen |
 
-Сборка идёт в GitHub Actions на Mac (`.github/workflows/ios.yml`): тесты ядра → XcodeGen →
-`xcodebuild` без подписи → `EchoReaderTAT.ipa` в релизе. Свой Mac не нужен.
+Собирает приложение GitHub Actions на Mac: тесты ядра → XcodeGen → `xcodebuild` без подписи → `EchoReaderTAT.ipa` в релизе.
 
-Локально (Linux или macOS): `bash Tests/run.sh`.
+<details>
+<summary><b>Почему ONNX Runtime берётся из копии репозитория</b></summary>
+<br>
+
+Официальный пакет `microsoft/onnxruntime-swift-package-manager` Microsoft закрыла 17.11.2026 на время проверки безопасности.
+Пока он недоступен, проект берёт копию
+[sackheads/onnxruntime-swift-package-manager](https://github.com/sackheads/onnxruntime-swift-package-manager): это оригинальный коммит
+Microsoft `b7fb7f7` (февраль 2026) с изменёнными адресами скачивания. Контрольная сумма бинарника та же, что в манифесте Microsoft,
+и Xcode проверяет её при сборке. Когда оригинал вернётся, достаточно поменять адрес в `project.yml`.
+
+</details>
+
+## Другие версии и проекты
+
+- **[EchoReader](https://github.com/KhodzhaevN/EchoReaderTAT-Web)** — веб-версия для iPhone
+- **[EchoReaderTAT](https://github.com/KhodzhaevN/EchoReaderTAT)** — версия для Android с чтением по ролям
+- **[ContexTAT](https://github.com/KhodzhaevN/ContexTAT)** — перевод слов с экрана в играх и программах для Windows
+
+Словарик переносится между ними таблицей TSV.
 
 ## Лицензии
 
-- Код приложения — [MIT](LICENSE).
-- Модель и голоса [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) от Supertone —
-  OpenRAIL-M; скачиваются при первом запуске и в приложение не входят.
-- ONNX Runtime — MIT, ZIPFoundation — MIT.
+- Код приложения — [MIT](LICENSE)
+- Модель и голоса [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) — OpenRAIL-M, скачиваются при первом запуске и в приложение не входят
+- ONNX Runtime и ZIPFoundation — MIT
